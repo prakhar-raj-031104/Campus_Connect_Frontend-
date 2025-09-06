@@ -1,0 +1,677 @@
+.landing {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--background-primary);
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+.hero {
+  /* min-height: 100vh; */
+  /* display: flex; */
+  /* flex-direction: column; */
+  /* justify-content: center; */
+  /* align-items: center; */
+  /* text-align: center; */
+  /* padding: 2rem; */
+  /* background: var(--gradient-primary); */
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  overflow: hidden;
+  z-index: 5000;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30%; /* Controls how much of the fade covers the bottom */
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    var(--background-primary) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%) scale(1);
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(10px); 
+  transition:
+    transform 0.5s ease,
+    filter 0.5s ease;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+  cursor: default;
+  transition: all 0.3s ease;
+}
+
+.hero h1::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: var(--accent-primary);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.hero h1:hover {
+  transform: translateY(-2px);
+  color: var(--accent-primary);
+}
+
+.hero h1:hover::after {
+  width: 80%;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  max-width: 600px;
+  transition: all 0.3s ease;
+  opacity: 0.8;
+}
+
+.hero h1:hover + .hero p {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.ctaButtons {
+  display: flex;
+  gap: 1rem;
+}
+
+.ctaButton {
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: transform 0.2s ease;
+  text-decoration: none;
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+}
+
+.primary {
+  background-color: var(--accent-primary);
+  color: white;
+}
+
+.secondary {
+  background-color: var(--background-primary);
+  color: var(--accent-primary);
+  border: 2px solid var(--accent-primary);
+}
+
+.features {
+  padding: 5rem 2rem;
+  background-color: var(--background-primary);
+  color: var(--text-secondary);
+}
+
+.featuresGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.featureCard {
+  padding: 2rem;
+  border-radius: 16px;
+  background: var(--card-background);
+  color: var(--text-secondary);
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.featureCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.featureCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.featureCard:hover::before {
+  transform: scaleX(1);
+}
+
+.featureIcon {
+  font-size: 2.5rem;
+  color: var(--accent-primary);
+  margin-bottom: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.featureCard:hover .featureIcon {
+  transform: scale(1.2);
+}
+
+.featureTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.featureDescription {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.howItWorks {
+  padding: 5rem 2rem;
+  background-color: var(--background-secondary);
+}
+.howItWorks .sectionDescription{
+  color: var(--text-secondary);
+}
+.howItWorks .sectionTitle{
+  color: var(--text-secondary);
+}
+
+.sectionHeader {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sectionHeader:hover .sectionTitle {
+  transform: translateY(-2px);
+  color: var(--accent-primary);
+}
+
+.sectionHeader:hover .sectionTitle::after {
+  width: 80%;
+}
+
+.sectionHeader:hover .sectionDescription {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+  cursor: default;
+  transition: all 0.3s ease;
+}
+
+.sectionTitle::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: var(--accent-primary);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.sectionDescription {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  line-height: 1.6;
+  transition: all 0.3s ease;
+  opacity: 0.8;
+}
+
+.stepsContainer {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.stepCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  border-radius: 16px;
+  background: var(--card-background);
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+
+.stepCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.stepCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.stepCard:hover::before {
+  transform: scaleX(1);
+}
+
+.stepNumber {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+  background: var(--background-primary);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.stepCard:hover .stepNumber {
+  transform: scale(1.1);
+}
+
+.stepContent {
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stepTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.stepDescription {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.stepIcon {
+  font-size: 2.5rem;
+  margin-top: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.stepCard:hover .stepIcon {
+  transform: scale(1.2);
+}
+
+.temporarys {
+  padding: 5rem 2rem;
+  background-color: var(--background-primary);
+}
+
+.temporarysGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.temporaryCard {
+  padding: 2rem;
+  border-radius: 16px;
+  background: var(--card-background);
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.temporaryCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.temporaryCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.temporaryCard:hover::before {
+  transform: scaleX(1);
+}
+
+.temporaryText {
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.temporaryCard:hover .temporaryText {
+  transform: scale(1.05);
+}
+
+.temporaryText:last-child {
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.finalCta {
+  padding: 5rem 2rem;
+  background: var(--gradient-primary);
+  text-align: center;
+}
+
+.finalCta h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+  cursor: default;
+  transition: all 0.3s ease;
+  color: var(--text-primary);
+}
+
+.finalCta h2::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: var(--accent-primary);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.finalCta h2:hover {
+  transform: translateY(-2px);
+  color: var(--accent-primary);
+}
+
+.finalCta h2:hover::after {
+  width: 80%;
+}
+
+.finalCta p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  transition: all 0.3s ease;
+  opacity: 0.8;
+  color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.finalCta h2:hover + .finalCta p {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .sectionTitle,
+  .hero h1,
+  .finalCta h2 {
+    font-size: 2rem;
+  }
+
+  .sectionDescription,
+  .hero p,
+  .finalCta p {
+    font-size: 1rem;
+  }
+
+  .stepsContainer {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.6rem;
+  }
+
+  .sectionDescription {
+    font-size: 0.9rem;
+    padding: 0 1rem;
+  }
+
+  .featureCard,
+  .stepCard,
+  .temporaryCard {
+    padding: 1.5rem;
+  }
+
+  .featureIcon,
+  .stepIcon {
+    font-size: 2rem;
+  }
+
+  .featureTitle,
+  .stepTitle {
+    font-size: 1.2rem;
+  }
+
+  .featureDescription,
+  .stepDescription,
+  .temporaryText {
+    font-size: 0.9rem;
+  }
+
+  .ctaButton {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .ctaButtons {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    padding: 0 1rem;
+  }
+
+  .ctaButton {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 368px) {
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .hero p {
+    font-size: 0.9rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.4rem;
+  }
+
+  .sectionDescription {
+    font-size: 0.85rem;
+  }
+
+  .featureCard,
+  .stepCard,
+  .temporaryCard {
+    padding: 1.2rem;
+  }
+
+  .featureIcon,
+  .stepIcon {
+    font-size: 1.8rem;
+  }
+
+  .featureTitle,
+  .stepTitle {
+    font-size: 1.1rem;
+  }
+
+  .featureDescription,
+  .stepDescription,
+  .temporaryText {
+    font-size: 0.85rem;
+  }
+
+  .stepNumber {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+  }
+
+  .ctaButton {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .featuresGrid,
+  .stepsContainer,
+  .temporarysGrid {
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .sectionHeader {
+    margin-bottom: 2rem;
+  }
+
+  .sectionDescription {
+    margin-bottom: 2rem;
+  }
+}
+
+/* Adjust container padding for very small screens */
+.features,
+.howItWorks,
+.temporarys,
+.finalCta {
+  padding: 3rem 1rem;
+}
+
+/* Ensure text doesn't overflow on small screens */
+.featureDescription,
+.stepDescription,
+.temporaryText {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Adjust grid layouts for better small screen display */
+.featuresGrid,
+.temporarysGrid {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Ensure proper spacing in cards */
+.featureCard,
+.stepCard,
+.temporaryCard {
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+}

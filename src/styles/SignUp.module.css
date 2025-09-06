@@ -1,0 +1,291 @@
+.signup {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--gradient-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.signupContainer {
+  background: var(--card-background);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  padding: 3rem;
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.signupContainer:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.signupContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.signupContainer:hover::before {
+  transform: scaleX(1);
+}
+
+.signupContainer h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.signupContainer h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: var(--accent-primary);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.signupContainer:hover h1 {
+  color: var(--accent-primary);
+}
+
+.signupContainer:hover h1::after {
+  width: 60%;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.formGroup label {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.formGroup:focus-within label {
+  color: var(--accent-primary);
+}
+
+.formGroup input {
+  padding: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: var(--background-secondary);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(113, 145, 205, 0.1);
+  transform: translateY(-2px);
+}
+
+.formGroup input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.buttonGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.submitButton {
+  padding: 1rem 2rem;
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.submitButton:hover {
+  background: var(--accent-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(113, 145, 205, 0.3);
+}
+
+.submitButton:active {
+  transform: translateY(0);
+}
+
+.googleButton {
+  padding: 1rem 2rem;
+  background: var(--background-primary);
+  color: var(--text-primary);
+  border: 2px solid var(--accent-primary);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.googleButton:hover {
+  background: var(--accent-secondary);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(113, 145, 205, 0.2);
+}
+
+.googleButton:active {
+  transform: translateY(0);
+}
+
+.loginLink {
+  text-align: center;
+  margin-top: 2rem;
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+.loginLink a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.loginLink a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-primary);
+  transition: width 0.3s ease;
+}
+
+.loginLink a:hover {
+  color: var(--accent-secondary);
+}
+
+.loginLink a:hover::after {
+  width: 100%;
+}
+
+.loginLink:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .signup {
+    padding: 1rem;
+  }
+  .signupContainer {
+    padding: 2rem;
+    max-width: 400px;
+  }
+  .signupContainer h1 {
+    font-size: 2rem;
+  }
+  .submitButton,
+  .googleButton {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .signupContainer {
+    padding: 1.5rem;
+    max-width: 350px;
+  }
+  .signupContainer h1 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .form {
+    gap: 1rem;
+  }
+  .formGroup input {
+    padding: 0.875rem;
+    font-size: 0.95rem;
+  }
+  .submitButton,
+  .googleButton {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+  }
+  .loginLink {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 368px) {
+  .signupContainer {
+    padding: 1rem;
+    max-width: 300px;
+  }
+  .signupContainer h1 {
+    font-size: 1.5rem;
+  }
+  .formGroup input {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+  .submitButton,
+  .googleButton {
+    padding: 0.625rem 1rem;
+    font-size: 0.9rem;
+  }
+} 
